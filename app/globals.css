@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://api.fontshare.com/v2/css?f[]=clash-grotesk@300,400,500,600,700&display=swap");
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #F7F4EF;
+  color: #0A0A0A;
+  /* font-family: 'Clash Grotesk', sans-serif; */
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Cursor */
+.cur-dot {
+  width: 7px; height: 7px;
+  background: #0A0A0A; border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .12s ease;
+  will-change: left, top;
+}
+.cur-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid #0A0A0A; border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .3s cubic-bezier(.16,1,.3,1), height .3s cubic-bezier(.16,1,.3,1);
+  will-change: left, top;
+}
+.cur-ring.expand { width: 64px; height: 64px; }
+.cur-dot.shrink  { transform: translate(-50%,-50%) scale(0); }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #F7F4EF; }
+::-webkit-scrollbar-thumb { background: #D6C9B6; border-radius: 2px; }
+
+/* Marquee */
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-inner { animation: marquee 30s linear infinite; }
+
+/* Scroll line */
+@keyframes scrollbar-line {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  49%  { transform: scaleY(1); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line { animation: scrollbar-line 2s ease-in-out infinite; }
+
+/* Image hover */
+.img-hover { overflow: hidden; }
+.img-hover img { transition: transform .75s cubic-bezier(.16,1,.3,1); }
+.img-hover:hover img { transform: scale(1.07); }
+
+/* Scrollbar hide */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Range slider */
+input[type=range] { -webkit-appearance: none; width: 100%; height: 2px; background: #D6C9B6; outline: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #0A0A0A; cursor: pointer; }
+
+/* Cart backdrop */
+.cart-backdrop { position: fixed; inset: 0; background: rgba(10,10,10,.5); backdrop-filter: blur(3px); z-index: 400; }
